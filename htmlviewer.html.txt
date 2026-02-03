@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Be My Valentine ❤️</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+    body, html { width: 100%; height: 100%; overflow: hidden; }
+
+    video {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: -1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.35);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+    }
+
+    button {
+      padding: 15px 30px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    #yes {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #no {
+      background: #ddd;
+      color: #333;
+    }
+
+    #yes:hover { transform: scale(1.1); }
+  </style>
+</head>
+<body>
+
+  <video autoplay muted loop playsinline>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+
+  <div class="overlay">
+    <h1>Will you be my Valentine? 💘</h1>
+    <div class="buttons">
+      <button id="yes">YES 💖</button>
+      <button id="no">No</button>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById('no');
+    const phrases = [
+      "افا ليه ",
+      "ليه يابعد حيي وميتي ",
+      "ماصدت جوك ",
+      "حلفتك ب ",
+      "تكفين يا الغلا 💕"
+    ];
+    let index = 0;
+
+    noBtn.addEventListener('click', () => {
+      noBtn.textContent = phrases[index];
+      index = (index + 1) % phrases.length;
+    });
+
+    document.getElementById('yes').addEventListener('click', () => {
+      document.querySelector('.overlay').innerHTML = '<h1> <3 اقسم بالله احبك</h1>';
+    });
+  </script>
+
+</body>
+</html>
